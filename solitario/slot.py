@@ -1,0 +1,25 @@
+import flet as ft
+
+SLOT_WIDTH = 70
+SLOT_HEIGHT = 100
+
+
+class Slot(ft.Container):
+    def __init__(self, solitaire, top, left, border=None):
+        super().__init__()
+
+        self.solitaire = solitaire
+        self.pile = []
+
+        self.width = SLOT_WIDTH
+        self.height = SLOT_HEIGHT
+        self.left = left
+        self.top = top
+
+        self.border = border
+        self.border_radius = 6
+
+    def get_top_card(self):
+        if self.pile:
+            return self.pile[-1]
+        return None
